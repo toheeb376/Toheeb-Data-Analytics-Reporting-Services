@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toheeb Data Analytics & Reporting Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* --- Reset & base --- */
+* { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+body { font-family:'Roboto',sans-serif; background:#f0f4f8; color:#1c1c1c; overflow-x:hidden; }
+a { text-decoration:none; color:inherit; }
+img { max-width:100%; display:block; }
+
+/* --- Header --- */
+header { position:fixed; top:0; width:100%; background:rgba(255,255,255,0.95); backdrop-filter:blur(10px); display:flex; justify-content:space-between; align-items:center; padding:1rem 3%; box-shadow:0 2px 10px rgba(0,0,0,0.1); z-index:1000; }
+.logo { font-weight:700; font-size:1.5rem; color:#0077ff; }
+nav ul { list-style:none; display:flex; gap:2rem; }
+nav ul li a { font-weight:500; transition:0.3s; }
+nav ul li a:hover { color:#0077ff; }
+
+/* --- Hero --- */
+.hero { display:flex; align-items:center; justify-content:space-between; min-height:100vh; padding:0 5%; background: linear-gradient(135deg, #0077ff, #00c6ff); color:white; position:relative; overflow:hidden; }
+.hero-text { max-width:600px; z-index:2; }
+.hero-text h1 { font-size:3rem; margin-bottom:1rem; }
+.hero-text p { font-size:1.2rem; margin-bottom:2rem; line-height:1.5; }
+.hero-text button { padding:0.8rem 2rem; border:none; background:#ffdd00; color:#1c1c1c; font-weight:700; border-radius:8px; cursor:pointer; transition:0.3s; }
+.hero-text button:hover { background:#ffcc00; transform:translateY(-3px); }
+
+/* KPI counters */
+.kpis { display:flex; gap:2rem; margin-top:2rem; flex-wrap:wrap; }
+.kpi { text-align:center; }
+.kpi h3 { font-size:2rem; color:#ffdd00; margin-bottom:0.5rem; }
+.kpi p { font-weight:500; }
+
+/* 3D Cube */
+.hero-graphic { width:500px; max-width:45%; perspective:1500px; }
+.cube { width:200px; height:200px; position:relative; transform-style:preserve-3d; margin:0 auto; transition: transform 0.1s ease-out; }
+.cube div { position:absolute; width:200px; height:200px; background:linear-gradient(135deg,#ffdd00,#0077ff); border:2px solid #fff; opacity:0.9; }
+.front{transform:rotateY(0deg) translateZ(100px);}
+.back{transform:rotateY(180deg) translateZ(100px);}
+.right{transform:rotateY(90deg) translateZ(100px);}
+.left{transform:rotateY(-90deg) translateZ(100px);}
+.top{transform:rotateX(90deg) translateZ(100px);}
+.bottom{transform:rotateX(-90deg) translateZ(100px);}
+
+/* --- Services --- */
+.services { padding:6rem 5%; background:#fff; text-align:center; }
+.services h2 { font-size:2.5rem; margin-bottom:3rem; color:#0077ff; }
+.service-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:2rem; }
+.service-card { background:#f0f4f8; padding:2rem; border-radius:12px; box-shadow:0 6px 15px rgba(0,0,0,0.05); transition:0.5s; opacity:0; transform:translateY(50px);}
+.service-card.show { opacity:1; transform:translateY(0);}
+.service-card h3 { color:#0077ff; margin-bottom:1rem; }
+.service-card p { font-size:1rem; line-height:1.5; }
+
+/* --- Bar Chart --- */
+.data-animations { margin-top:3rem; text-align:center; opacity:0; transform:translateY(50px); transition:0.8s; }
+.data-animations.show { opacity:1; transform:translateY(0); }
+.bar-chart { display:flex; gap:1rem; align-items:flex-end; justify-content:center; margin-top:2rem; flex-wrap:wrap; }
+.bar-chart .bar { width:40px; background:linear-gradient(135deg,#0077ff,#00c6ff); border-radius:8px 8px 0 0; height:0; display:flex; align-items:flex-end; justify-content:center; transition:height 0.3s ease; }
+.bar-chart .bar span { color:white; font-weight:bold; font-size:0.9rem; margin-bottom:5px; }
+
+/* --- About --- */
+.about { display:flex; flex-wrap:wrap; align-items:center; gap:2rem; padding:6rem 5%; }
+.about-text { flex:1; min-width:300px; opacity:0; transform:translateY(50px); transition:0.8s; }
+.about-text.show { opacity:1; transform:translateY(0);}
+.about-text h2 { font-size:2rem; margin-bottom:1rem; color:#0077ff; }
+.about-text p { font-size:1.1rem; line-height:1.6; }
+.about-image { flex:1; min-width:300px; perspective:1000px; }
+.about-image img { width:100%; border-radius:20px; transform:rotateY(0deg); transition: transform 0.6s ease; }
+.about-image img:hover { transform:rotateY(15deg) rotateX(5deg); }
+
+/* --- Line Chart --- */
+.line-chart-container { margin-top:2rem; text-align:center; opacity:0; transform:translateY(50px); transition:0.8s;}
+.line-chart-container.show { opacity:1; transform:translateY(0); }
+
+/* --- Contact --- */
+.contact { background:#0077ff; color:white; text-align:center; padding:6rem 5%; }
+.contact h2 { font-size:2.5rem; margin-bottom:2rem; }
+.contact p { font-size:1.1rem; margin-bottom:1rem; }
+.contact a { display:inline-block; margin-top:1rem; padding:0.8rem 2rem; background:#ffdd00; color:#1c1c1c; font-weight:700; border-radius:8px; transition:0.3s; }
+.contact a:hover { background:#ffcc00; transform:translateY(-3px); }
+
+/* --- Footer --- */
+footer { background:#1c1c1c; color:#fff; text-align:center; padding:2rem 5%; }
+
+/* --- Responsive --- */
+@media(max-width:992px){ .hero{flex-direction:column;text-align:center;padding-top:6rem;} .hero-graphic{margin-top:3rem;} .kpis{justify-content:center;} }
+@media(max-width:600px){ .hero-text h1{font-size:2rem;} .hero-text p{font-size:1rem;} }
+
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Toheeb Analytics</div>
+<nav>
+<ul>
+<li><a href="#services">Services</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-text">
+<h1>Transform Your Business with Data</h1>
+<p>Expert analytics, financial modeling, and reporting to help your business make smarter, faster decisions.</p>
+<button onclick="scrollToContact()">Get Free Consultation</button>
+<div class="kpis">
+<div class="kpi"><h3>120+</h3><p>Projects Completed</p></div>
+<div class="kpi"><h3>75+</h3><p>Clients Served</p></div>
+<div class="kpi"><h3>250+</h3><p>Reports Generated</p></div>
+</div>
+</div>
+<div class="hero-graphic">
+<div class="cube">
+<div class="front"></div><div class="back"></div><div class="right"></div>
+<div class="left"></div><div class="top"></div><div class="bottom"></div>
+</div>
+</div>
+</section>
+
+<section class="services" id="services">
+<h2>Our Services</h2>
+<div class="service-cards">
+<div class="service-card"><h3>Data Analysis & Reporting</h3><p>Clean, process, and visualize your data with dashboards for actionable insights.</p></div>
+<div class="service-card"><h3>Financial & Business Modeling</h3><p>Forecast revenue, plan budgets, and perform scenario analysis for smarter decisions.</p></div>
+<div class="service-card"><h3>Excel Automation & PowerBI</h3><p>Automate tasks, generate instant reports, and optimize workflows using custom Excel and PowerBI solutions.</p></div>
+<div class="service-card"><h3>Custom Templates & Tools</h3><p>Ready-to-use templates for budgeting, invoicing, project management, and more.</p></div>
+</div>
+
+<div class="data-animations">
+<h3>Data Growth Analytics</h3>
+<div class="bar-chart">
+<div class="bar" data-value="70"><span>70%</span></div>
+<div class="bar" data-value="50"><span>50%</span></div>
+<div class="bar" data-value="90"><span>90%</span></div>
+<div class="bar" data-value="60"><span>60%</span></div>
+<div class="bar" data-value="80"><span>80%</span></div>
+</div>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="about-text">
+<h2>About Us</h2>
+<p>We help businesses unlock the power of their data. Our solutions combine Excel, PowerBI, Business Mathematics & Statistics and reporting techniques to deliver accurate, actionable insights that drive growth.</p>
+</div>
+<div class="about-image">
+<img src="img/toheeb1.jpg" alt="Data Analytics Illustration">
+</div>
+<div class="line-chart-container">
+<h3>Business Insights Over Time</h3>
+<canvas id="lineChart" width="400" height="200"></canvas>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<h2>Contact Us</h2>
+<p>Email: info@toheebanalytics.com</p>
+<p>Phone: +234 8133988340</p>
+<p>Website: www.toheebanalytics.com</p>
+<a href="mailto:info@toheebanalytics.com">Send Message</a>
+</section>
+
+<footer>&copy; 2026 Toheeb Data Analytics & Reporting Services. All rights reserved.</footer>
+
+<script>
+// Smooth scroll
+function scrollToContact(){document.getElementById('contact').scrollIntoView({behavior:'smooth'});}
+
+// Scroll + mouse interactive cube
+const cube=document.querySelector('.cube');
+document.addEventListener('mousemove',e=>{
+  const x=(window.innerWidth/2-e.clientX)/20;
+  const y=(window.innerHeight/2-e.clientY)/20;
+  cube.style.transform=`rotateX(${y}deg) rotateY(${-x}deg)`;
+});
+
+// Scroll-triggered animations
+function isInViewport(el){
+  const rect=el.getBoundingClientRect();
+  return rect.top<window.innerHeight && rect.bottom>0;
+}
+
+// Counters
+let countersAnimated=false;
+function animateCounters(){
+  if(countersAnimated) return;
+  document.querySelectorAll('.kpi h3').forEach(el=>{
+    const target=parseInt(el.textContent.replace(/\D/g,''));
+    let count=0;
+    const increment=Math.ceil(target/100);
+    const interval=setInterval(()=>{
+      count+=increment;
+      if(count>=target){el.textContent=target+'+'; clearInterval(interval);}
+      else el.textContent=count+'+';
+    },20);
+  });
+  countersAnimated=true;
+}
+
+// Bars
+const bars=document.querySelectorAll('.bar-chart .bar');
+const dataAnim=document.querySelector('.data-animations');
+function updateBars(){
+  const rect=dataAnim.getBoundingClientRect();
+  if(rect.top<window.innerHeight && rect.bottom>0){
+    const visiblePercent=Math.min(Math.max(0, window.innerHeight-rect.top)/rect.height,1);
+    bars.forEach(bar=>{
+      const value=parseInt(bar.getAttribute('data-value'));
+      const height=value*visiblePercent;
+      bar.style.height=height+'%';
+      bar.querySelector('span').textContent=Math.round(height)+'%';
+    });
+  }
+}
+
+// Line Chart
+const canvas=document.getElementById('lineChart');
+const ctx=canvas.getContext('2d');
+const dataPoints=[10,40,30,60,50,80,70];
+function drawLine(progress){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const gradient=ctx.createLinearGradient(0,0,canvas.width,0);
+  gradient.addColorStop(0,'#0077ff');
+  gradient.addColorStop(1,'#00c6ff');
+  const pointsToDraw=Math.floor(progress*(dataPoints.length-1));
+  ctx.beginPath();
+  ctx.moveTo(50,200-dataPoints[0]*2);
+  for(let i=1;i<=pointsToDraw;i++){ctx.lineTo(50+i*50,200-dataPoints[i]*2);}
+  ctx.strokeStyle=gradient;
+  ctx.lineWidth=3;
+  ctx.stroke();
+  for(let i=0;i<=pointsToDraw;i++){
+    ctx.beginPath();
+    ctx.arc(50+i*50,200-dataPoints[i]*2,6,0,Math.PI*2);
+    ctx.fillStyle='#ffdd00';
+    ctx.fill();
+    ctx.closePath();
+  }
+}
+
+// Scroll event
+window.addEventListener('scroll',()=>{
+  document.querySelectorAll('.service-card').forEach(el=>{if(isInViewport(el)) el.classList.add('show');});
+  if(isInViewport(dataAnim)){dataAnim.classList.add('show'); animateCounters(); updateBars();}
+  document.querySelectorAll('.about-text').forEach(el=>{if(isInViewport(el)) el.classList.add('show');});
+  const lineChartContainer=document.querySelector('.line-chart-container');
+  if(isInViewport(lineChartContainer)){
+    const rect=lineChartContainer.getBoundingClientRect();
+    const progress=Math.min(Math.max(0, window.innerHeight-rect.top)/rect.height,1);
+    lineChartContainer.classList.add('show');
+    drawLine(progress);
+  }
+});
+</script>
+
+</body>
+</html>
